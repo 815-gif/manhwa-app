@@ -1,0 +1,329 @@
+/* ================================
+   VARIABLES & TEMAS
+================================ */
+:root {
+  --primary: #2dd4bf;
+  --sakura: #f9a8d4;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+}
+
+[data-theme="night"] {
+  --primary: #38bdf8;
+  --sakura: #0ea5e9;
+}
+
+[data-theme="shounen"] {
+  --primary: #f97316;
+  --sakura: #ef4444;
+}
+
+[data-theme="shoujo"] {
+  --primary: #c084fc;
+  --sakura: #fbcfe8;
+}
+
+/* ================================
+   RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ================================
+   BODY
+================================ */
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ================================
+   HEADER
+================================ */
+.header {
+  padding: 15px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--sakura));
+}
+
+.header h1 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+#themeSelector {
+  padding: 6px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* ================================
+   STATS
+================================ */
+#stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+}
+
+.stat {
+  background: var(--card);
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ================================
+   CONTROLS
+================================ */
+.controls {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+.controls input,
+.controls select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* ================================
+   LIBRARY GRID
+================================ */
+#library {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+/* ================================
+   BOOK CARD
+================================ */
+.book {
+  position: relative;
+  animation: fadeUp 0.4s ease forwards;
+}
+
+.book img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book:active img {
+  transform: scale(0.95);
+}
+
+.book:hover img {
+  box-shadow: 0 10px 25px rgba(249,168,212,0.35);
+}
+
+/* ================================
+   FAVORITE
+================================ */
+.fav {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.fav.active {
+  animation: heartPop 0.35s ease;
+}
+
+/* ================================
+   PROGRESS BAR
+================================ */
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary), var(--sakura));
+  border-radius: 0 0 10px 10px;
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ================================
+   ADD BUTTON
+================================ */
+#addBtn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 28px;
+  background: var(--primary);
+  border: none;
+  color: #000;
+}
+
+/* ================================
+   MODALS
+================================ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 100;
+}
+
+.modal-content {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 14px;
+  width: 92%;
+  margin: 40px auto;
+  animation: modalOpen 0.35s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: none;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary);
+  color: #000;
+}
+
+.modal-content .cancel {
+  background: #334155;
+  color: var(--text);
+}
+
+/* ================================
+   GENRE CHIPS
+================================ */
+.label {
+  font-size: 13px;
+  margin: 5px 0;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.chips span {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #334155;
+  font-size: 12px;
+}
+
+.chips span.active {
+  background: var(--sakura);
+  color: #000;
+}
+
+/* ================================
+   DETAIL VIEW
+================================ */
+.detail-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.chapter-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.chapter-control button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 20px;
+  background: var(--primary);
+  border: none;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* ================================
+   SAKURA FALL (EXTRA)
+================================ */
+.sakura {
+  position: fixed;
+  top: -10px;
+  font-size: 14px;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}

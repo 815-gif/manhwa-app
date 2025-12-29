@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="sakura">
+<head<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2dd4bf">
+>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manhwa Library</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <h1>🌸 Manhwa Library</h1>
+
+  <!-- Selector de tema -->
+  <select id="themeSelector">
+    <option value="sakura">🌸 Sakura</option>
+    <option value="night">🌌 Noche</option>
+    <option value="shounen">🔥 Shounen</option>
+    <option value="shoujo">💜 Shoujo</option>
+  </select>
+</header>
+
+<!-- ESTADÍSTICAS -->
+<section id="stats"></section>
+
+<!-- BUSCADOR -->
+<section class="controls">
+  <input type="text" id="search" placeholder="Buscar manhwa...">
+  <select id="filter">
+    <option value="">Todos</option>
+    <option value="Leído">Leído</option>
+    <option value="No leído">No leído</option>
+    <option value="En curso">En curso</option>
+    <option value="Finalizado">Finalizado</option>
+  </select>
+</section>
+
+<!-- BIBLIOTECA -->
+<main>
+  <section id="library"></section>
+</main>
+
+<!-- BOTÓN AGREGAR -->
+<button id="addBtn">＋</button>
+
+<!-- MODAL AGREGAR / EDITAR -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="formTitle">Agregar Manhwa</h2>
+
+    <input id="img" placeholder="URL de imagen">
+    <input id="name" placeholder="Nombre">
+    <input id="author" placeholder="Autor">
+    <input id="artist" placeholder="Artista">
+
+    <select id="rating">
+      <option value="">⭐ Valoración</option>
+      <option>⭐</option><option>⭐➕</option>
+      <option>⭐⭐</option><option>⭐⭐➕</option>
+      <option>⭐⭐⭐</option><option>⭐⭐⭐➕</option>
+      <option>⭐⭐⭐⭐</option><option>⭐⭐⭐⭐➕</option>
+      <option>⭐⭐⭐⭐⭐</option>
+    </select>
+
+    <input id="current" type="number" placeholder="Capítulos actuales">
+    <input id="total" type="number" placeholder="Total capítulos">
+
+    <!-- GÉNEROS -->
+    <p class="label">Géneros</p>
+    <div class="chips">
+      <span onclick="toggleGenre(this)">Romance</span>
+      <span onclick="toggleGenre(this)">Drama</span>
+      <span onclick="toggleGenre(this)">Acción</span>
+      <span onclick="toggleGenre(this)">Fantasía</span>
+      <span onclick="toggleGenre(this)">Psicológico</span>
+      <span onclick="toggleGenre(this)">Horror</span>
+      <span onclick="toggleGenre(this)">Yaoi</span>
+      <span onclick="toggleGenre(this)">Girls Love</span>
+    </div>
+
+    <select id="status">
+      <option>Leído</option>
+      <option>No leído</option>
+      <option>En curso</option>
+      <option>Completo</option>
+      <option>Finalizado</option>
+    </select>
+
+    <button onclick="saveManhwa()">Guardar</button>
+    <button id="editBtn" onclick="updateManhwa()" style="display:none">
+      Guardar cambios
+    </button>
+    <button class="cancel" onclick="closeModal()">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL DETALLES -->
+<div class="modal" id="detailModal">
+  <div class="modal-content">
+    <img id="dImg" class="detail-img">
+
+    <h2 id="dName"></h2>
+    <p><b>Autor:</b> <span id="dAuthor"></span></p>
+    <p><b>Artista:</b> <span id="dArtist"></span></p>
+    <p><b>Valoración:</b> <span id="dRating"></span></p>
+    <p><b>Estado:</b> <span id="dStatus"></span></p>
+
+    <!-- CONTROL DE CAPÍTULOS -->
+    <div class="chapter-control">
+      <button onclick="changeChapter(-1)">−</button>
+      <span id="chapterInfo"></span>
+      <button onclick="changeChapter(1)">+</button>
+    </div>
+
+    <button onclick="openEdit()">✏️ Editar</button>
+    <button onclick="markRead()">📖 Marcar como leído</button>
+    <button class="cancel" onclick="closeDetail()">Cerrar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+>
+</html>
